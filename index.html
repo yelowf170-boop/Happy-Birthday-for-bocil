@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>For You Bocil💙</title>
+
+  <style>
+    body {
+      background: linear-gradient(135deg, #cce7ff, #99ccff);
+      color: #1a1a1a;
+      font-family: monospace;
+      padding: 20px;
+      text-align: center;
+      overflow-x: hidden;
+    }
+
+    .typing {
+      border-right: 2px solid #1a1a1a;
+      white-space: nowrap;
+      overflow: hidden;
+      animation: typing 3s steps(30), blink .5s infinite alternate;
+      margin: 0 auto;
+      width: fit-content;
+    }
+
+    @keyframes typing {
+      from { width: 0 }
+      to { width: 100% }
+    }
+
+    @keyframes blink {
+      50% { border-color: transparent }
+    }
+
+    #boot p {
+      text-align: left;
+      color: #333;
+    }
+
+    #main, #cakeSection {
+      display: none;
+      margin-top: 50px;
+    }
+
+    h1 {
+      color: #003366;
+    }
+
+    button {
+      background: #003366;
+      color: white;
+      border: none;
+      padding: 15px;
+      margin-top: 20px;
+      cursor: pointer;
+      font-weight: bold;
+      border-radius: 20px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    button:hover {
+      transform: scale(1.05);
+    }
+
+    #msg {
+      display: none;
+      margin-top: 20px;
+      animation: fadeIn 2s;
+      color: #222;
+    }
+
+    img {
+      border-radius: 20px;
+      margin-top: 20px;
+      width: 200px;
+      opacity: 0;
+      animation: fadeIn 2s forwards;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .heart {
+      position: fixed;
+      font-size: 20px;
+      animation: floatUp 2s linear forwards;
+    }
+
+    @keyframes floatUp {
+      from { transform: translateY(0); opacity: 1; }
+      to { transform: translateY(-200px); opacity: 0; }
+    }
+
+    /* CAKE */
+    .cake {
+      font-size: 80px;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+
+    .candle {
+      font-size: 40px;
+    }
+  </style>
+
+</head>
+
+<body>
+
+<!-- BOOT -->
+<div id="boot">
+  <p class="typing">> Initializing Love System...</p>
+  <p>> Loading sweet memories...</p>
+  <p>> Checking feelings... [100%]</p>
+  <p>> STATUS: In love 💙</p>
+  <p>> Starting Birthday Protocol...</p>
+</div>
+
+<!-- MAIN -->
+<div id="main">
+  <h1>Happy Birthday yaa sayangku cintaku💙</h1>
+
+  <p>Ada pesan untuk kamu yang selalu bikin hidupku lebih berwarna, aw slebew</p>
+
+  <!-- GIF KUCING -->
+  <img id="cat" src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif">
+
+  <br>
+
+  <button onclick="showMessage()" id="btn">Klik dicini💙</button>
+
+  <div id="msg">
+    <p>
+      Happy Birtday Sayangg<br><br>
+      wih sayang nyaa mamas sudah umur 21 yaa<br>
+      Mamas berdoa semoga semua impian kamu jadi kenyataan yaa sayang💙<br><br>
+      Semoga kamu selalu bahagia terus sama mamass yaa sayangg 😊
+    </p>
+
+    <button onclick="nextStage()">Ada kue online nih buat kamu, klik dong 🎂</button>
+  </div>
+
+  <p onclick="secret()" style="cursor:pointer; margin-top:30px;">🐳</p>
+</div>
+
+<!-- CAKE -->
+<div id="cakeSection">
+  <h2>Tada.. Make a Wish Sayang💙</h2>
+
+  <div class="candle" id="candle">🕯️</div>
+  <div class="cake" onclick="blowCandle()">🎂</div>
+
+  <p id="wishText">Klik kue nya yaa</p>
+</div>
+
+<script>
+  setTimeout(() => {
+    document.getElementById("boot").style.display = "none";
+    document.getElementById("main").style.display = "block";
+  }, 4000);
+
+  function showMessage() {
+    document.getElementById("msg").style.display = "block";
+
+    // ubah tombol
+    document.getElementById("btn").innerText = "I Love You 💙";
+
+    // efek hati
+    for (let i = 0; i < 15; i++) {
+      let heart = document.createElement("div");
+      heart.innerHTML = "💙";
+      heart.className = "heart";
+
+      heart.style.left = Math.random() * window.innerWidth + "px";
+      heart.style.top = "80%";
+
+      document.body.appendChild(heart);
+
+      setTimeout(() => heart.remove(), 2000);
+    }
+  }
+
+  function nextStage() {
+    document.getElementById("main").style.display = "none";
+    document.getElementById("cakeSection").style.display = "block";
+  }
+
+  function blowCandle() {
+    document.getElementById("candle").innerText = "💨";
+    document.getElementById("wishText").innerHTML =
+      "Happy Birthday Cantik, selamat ulang tahun ke umur 21💙<br><br>Mamas bakal selalu ada buat kamu sayang. kapanpun dan dimanapun, I love you everytime";
+  }
+
+  function secret() {
+    alert("Aku selalu ada di samping kamu sayangg💙");
+  }
+</script>
+
+</body>
+</html>
